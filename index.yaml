@@ -509,6 +509,17 @@ entries:
     version: 0.0.1
   primary-site:
   - apiVersion: v2
+    appVersion: 5f9164ca8cff4e14317b369b8a6a8ce9cc1de340
+    created: "2026-11-30T05:00:28.787120714Z"
+    description: Foxglove Primary Site
+    digest: ee585073dcf964a14bb110191429225f3df317163fcc78f46a3d8c9b9e9b5c43
+    icon: https://foxglove.dev/images/logo-icon-round.png
+    name: primary-site
+    type: application
+    urls:
+    - https://github.com/foxglove/helm-charts/releases/download/primary-site-0.0.112/primary-site-0.0.112.tgz
+    version: 0.0.112
+  - apiVersion: v2
     appVersion: 3cb8485069c72f5a4417ef983b04a4d3134152e7
     created: "2026-11-26T04:11:12.266878335Z"
     description: Foxglove Primary Site
@@ -1894,4 +1905,4 @@ entries:
     urls:
     - https://github.com/foxglove/helm-charts/releases/download/remote-data-loader-0.0.1/remote-data-loader-0.0.1.tgz
     version: 0.0.1
-generated: "2026-11-26T04:11:12.267257141Z"
+generated: "2026-11-30T05:00:28.78743414Z"
