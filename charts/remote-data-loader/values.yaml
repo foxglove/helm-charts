@@ -34,6 +34,21 @@ globals:
   # Set to true to allow connections to the backend using HTTP.
   allowHttpSources: false
 
+  # Browser origins allowed to make requests to the remote data loader.
+  cors:
+    # Origins allowed by exact match. An embedded Foxglove viewer calls the loader
+    # from the page that hosts it, so add that page's origin, e.g.
+    # "https://myapp.example.com". Don't add https://embed.foxglove.dev, since
+    # requests to the loader never come from there.
+    # Leave empty to allow only https://app.foxglove.dev. Setting this replaces
+    # that default, so include https://app.foxglove.dev if you use Foxglove there.
+    allowedOrigins: []
+    # Domains whose subdomains are allowed, e.g. "example.com" allows
+    # https://foxglove.example.com and http://foxglove.example.com. It doesn't
+    # match https://example.com itself or an origin with a port. List those in
+    # allowedOrigins.
+    allowedDomains: []
+
   # In-memory cache for manifest responses. Set ttlMs > 0 to enable.
   manifestCache:
     # Cache successful manifest responses for this many milliseconds. 0 disables
