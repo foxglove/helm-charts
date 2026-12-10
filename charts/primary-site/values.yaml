@@ -54,6 +54,18 @@ globals:
     ## For example: us-east-1
     region: ""
 
+  ## Browser origins allowed to make requests to the query service.
+  cors:
+    ## Origins allowed by exact match, e.g. "https://foxglove.example.com".
+    ## Leave empty to allow only https://app.foxglove.dev and https://embed.foxglove.dev.
+    ## Setting this replaces those defaults, so include https://app.foxglove.dev if you
+    ## use Foxglove there and https://embed.foxglove.dev if you embed the Foxglove viewer.
+    allowedOrigins: []
+    ## Domains whose subdomains are allowed, e.g. "example.com" allows
+    ## https://foxglove.example.com and http://foxglove.example.com. It doesn't match
+    ## https://example.com itself or an origin with a port. List those in allowedOrigins.
+    allowedDomains: []
+
 ingress:
   ## If you are configuring your own ingress controller, set this to 'false'
   enabled: true

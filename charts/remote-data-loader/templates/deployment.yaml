@@ -124,6 +124,16 @@ spec:
             - name: ALLOW_HTTP_SOURCES
               value: "true"
             {{- end }}
+            {{- with .Values.globals.cors }}
+            {{- if .allowedOrigins }}
+            - name: ALLOWED_CORS_ORIGINS
+              value: {{ join "," .allowedOrigins | quote }}
+            {{- end }}
+            {{- if .allowedDomains }}
+            - name: WHITELISTED_CORS_DOMAINS
+              value: {{ join "," .allowedDomains | quote }}
+            {{- end }}
+            {{- end }}
             {{- if and $manifestCache $manifestCache.ttlMs }}
             - name: MANIFEST_CACHE_TTL_MS
               value: "{{ $manifestCache.ttlMs }}"
