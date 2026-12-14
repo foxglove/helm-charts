@@ -112,6 +112,28 @@
         },
         "indexInPlace": {
           "$ref": "#/definitions/objectStore"
+        },
+        "cors": {
+          "type": "object",
+          "properties": {
+            "allowedOrigins": {
+              "type": "array",
+              "description": "Origins allowed by exact match, such as https://foxglove.example.com. Replaces the defaults of https://app.foxglove.dev and https://embed.foxglove.dev.",
+              "items": {
+                "type": "string",
+                "pattern": "^[^\\s,/]+://[^\\s,/]+$"
+              }
+            },
+            "allowedDomains": {
+              "type": "array",
+              "description": "Domains whose subdomains are allowed, such as example.com.",
+              "items": {
+                "type": "string",
+                "pattern": "^[^\\s,/:]+$"
+              }
+            }
+          },
+          "additionalProperties": false
         }
       },
       "required": [

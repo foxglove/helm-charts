@@ -142,6 +142,16 @@ spec:
               value: "{{ $values.deployment.metrics.subsystem }}"
             - name: PRIMARY_SITE_VERSION
               value: "{{ .Chart.Version }}"
+            {{- with .Values.globals.cors }}
+            {{- if .allowedOrigins }}
+            - name: ALLOWED_CORS_ORIGINS
+              value: {{ join "," .allowedOrigins | quote }}
+            {{- end }}
+            {{- if .allowedDomains }}
+            - name: WHITELISTED_CORS_DOMAINS
+              value: {{ join "," .allowedDomains | quote }}
+            {{- end }}
+            {{- end }}
             ## Emitted before deployment.env so a target can also override either by
             ## setting the same variable in queryService.deployment.env (last value wins).
             {{- if $values.deployment.topicExec.partitionCount }}
