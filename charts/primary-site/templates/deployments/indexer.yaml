@@ -126,6 +126,10 @@ spec:
             ## Not `| default true`, which would flip an explicit false back to true.
             - name: MERGE_FOXGLOVE_MCAP_METADATA
               value: {{ dig "mergeFoxgloveMcapMetadata" true .Values.indexer.deployment | quote }}
+            {{- with .Values.indexer.deployment.manifestContentEncoding }}
+            - name: MANIFEST_CONTENT_ENCODING
+              value: {{ . | quote }}
+            {{- end }}
             {{- if .Values.globals.proxy.enabled }}
             - name: HTTP_PROXY
               value: {{ .Values.globals.proxy.httpProxy }}

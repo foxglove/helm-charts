@@ -135,6 +135,10 @@ inboxListener:
     ## string value unsetting a key. Set to false to use only the last "foxglove" record,
     ## which is how the inbox listener behaved before primary site 0.0.106.
     mergeFoxgloveMcapMetadata: true
+    ## Compression for the manifest the inbox listener uploads to Foxglove for each recording it
+    ## processes: `gzip` or `zstd`. zstd manifests are much smaller, so the site sends less data
+    ## to Foxglove. Leave empty to use the service default, which is gzip.
+    manifestContentEncoding: ""
     localScratch:
       # If your primary site is expected to process unindexed MCAP or ROS 1 BAG files, consider
       # configuring your inbox listener deployment with local scratch storage. We recommend
@@ -204,6 +208,10 @@ indexer:
     ## string value unsetting a key. Set to false to use only the last "foxglove" record,
     ## which is how the indexer behaved before primary site 0.0.106.
     mergeFoxgloveMcapMetadata: true
+    ## Compression for the manifest the indexer uploads to Foxglove for each recording it
+    ## indexes: `gzip` or `zstd`. zstd manifests are much smaller, so the site sends less data
+    ## to Foxglove. Leave empty to use the service default, which is gzip.
+    manifestContentEncoding: ""
     env:
       []
       # MAX_CONCURRENCY: adjust the number of concurrent workers for indexing recordings.

@@ -35,7 +35,7 @@
         }
       ]
     },
-    "mcapMetadataValues": {
+    "indexingServiceValues": {
       "type": "object",
       "properties": {
         "deployment": {
@@ -43,6 +43,15 @@
           "properties": {
             "mergeFoxgloveMcapMetadata": {
               "type": "boolean"
+            },
+            "manifestContentEncoding": {
+              "type": "string",
+              "description": "Compression for uploaded manifests. Empty uses the service default, gzip.",
+              "enum": [
+                "",
+                "gzip",
+                "zstd"
+              ]
             }
           }
         }
@@ -141,10 +150,10 @@
       ]
     },
     "indexer": {
-      "$ref": "#/definitions/mcapMetadataValues"
+      "$ref": "#/definitions/indexingServiceValues"
     },
     "inboxListener": {
-      "$ref": "#/definitions/mcapMetadataValues"
+      "$ref": "#/definitions/indexingServiceValues"
     },
     "queryService": {
       "$ref": "#/definitions/queryServiceValues"
