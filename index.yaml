@@ -1819,6 +1819,16 @@ entries:
     version: 0.0.0-alpha.1
   remote-data-loader:
   - apiVersion: v2
+    appVersion: c56deebf358148f6c6dbe49faa64a76b610364ee
+    created: "2026-12-18T21:00:43.294419241Z"
+    description: Foxglove Remote Data Loader
+    digest: 5ecf23754e52ecfdc7804c1f66f98091d0be25b618d3164b25bb759c87612bdb
+    name: remote-data-loader
+    type: application
+    urls:
+    - https://github.com/foxglove/helm-charts/releases/download/remote-data-loader-0.0.15/remote-data-loader-0.0.15.tgz
+    version: 0.0.15
+  - apiVersion: v2
     appVersion: 89726c6125a287e101cf11a08d0df00563fc6dbf
     created: "2026-12-14T23:56:34.217421761Z"
     description: Foxglove Remote Data Loader
@@ -1958,4 +1968,4 @@ entries:
     urls:
     - https://github.com/foxglove/helm-charts/releases/download/remote-data-loader-0.0.1/remote-data-loader-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-17T20:54:43.828362038Z"
+generated: "2026-12-18T21:00:43.294856537Z"
