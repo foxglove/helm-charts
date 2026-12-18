@@ -137,6 +137,10 @@ template:
           ## Not `| default true`, which would flip an explicit false back to true.
           - name: MERGE_FOXGLOVE_MCAP_METADATA
             value: {{ dig "mergeFoxgloveMcapMetadata" true .Values.inboxListener.deployment | quote }}
+          {{- with .Values.inboxListener.deployment.manifestContentEncoding }}
+          - name: MANIFEST_CONTENT_ENCODING
+            value: {{ . | quote }}
+          {{- end }}
           {{- range $item := .Values.inboxListener.deployment.env }}
           - name: {{ $item.name }}
             value: {{ $item.value | quote}}
