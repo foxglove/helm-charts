@@ -13,6 +13,6 @@ type: application
 # 1.0.0-alpha.0
 # 1.0.0-alpha.1
 # 1.0.0
-version: "0.0.115"
+version: "0.0.116"
 
-appVersion: "ea637018ab351376635e38b800f93f0d9116373c"
+appVersion: "694a3ea02ec0d5e4daff260a6952f7bd1f08640c"
