@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Scratch: install a released chart like a customer would, upgrade to this branch, check, roll back.
-set -euo pipefail
+set -Eeuo pipefail
 [ "$(kubectl config current-context)" = minikube ] || exit 1
 ns=foxglove
 rel=foxglove-primary-site
@@ -8,6 +8,7 @@ result() { echo "RESULT[$FROM $MODE] $*"; }
 dump() {
 	result "FAILED at: $step"
 	kubectl get pods,deploy -n $ns -o wide || true
+	kubectl get events -n $ns --field-selector=reason=FailedScheduling -o jsonpath='{range .items[*]}{.involvedObject.name}{": "}{.message}{"\n"}{end}' | sort -u | sed "s/^/RESULT[$FROM $MODE] unschedulable: /" || true
 	kubectl get events -n $ns --sort-by=.lastTimestamp | tail -40 || true
 	for d in $(kubectl get deploy -n $ns -o name); do echo "== $d"; kubectl logs -n $ns "$d" --tail=30 || true; done
 }
@@ -26,9 +27,15 @@ if [ "$MODE" = index-in-place ]; then
 else
 	args+=(--set globals.lake.storageProvider=s3_compatible --set globals.inbox.storageProvider=s3_compatible)
 fi
+if [ "${SIZE:-small}" = small ]; then
+	# Default requests (8Gi for inbox-listener) don't leave the CI node room for old and new pods together
+	for c in inboxListener indexer queryService streamService siteController; do
+		args+=(--set "$c.deployment.resources.requests.cpu=100m" --set "$c.deployment.resources.requests.memory=256Mi")
+	done
+fi
 all_available() {
 	for d in $(kubectl get deploy -n $ns -o name); do
-		kubectl rollout status "$d" -n $ns --timeout=240s
+		kubectl rollout status "$d" -n $ns --timeout=${ROLLOUT_TIMEOUT:-240s}
 	done
 }
 ksm_metrics() {
