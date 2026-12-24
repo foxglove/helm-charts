@@ -27,7 +27,7 @@ spec:
     spec:
       automountServiceAccountToken: true
       containers:
-        - image: registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.17.0
+        - image: registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.21.0
           resources:
             requests:
               cpu: {{ .Values.kubeStateMetrics.deployment.resources.requests.cpu }}
