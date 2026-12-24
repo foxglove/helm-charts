@@ -94,6 +94,24 @@ wait_for_pod site-controller
 wait_for_pod inbox-listener
 wait_for_pod query-service
 
+# Read kube-state-metrics the way site-controller does, on port 6001 of the pod, and check that it
+# reports on the site's own deployments and pods
+kube_state_metrics_ready() {
+	local pod metrics
+	pod="$(kubectl get pod -l app=kube-state-metrics -n foxglove -o jsonpath='{.items[0].metadata.name}')" || return 1
+	metrics="$(kubectl get --raw "/api/v1/namespaces/foxglove/pods/$pod:6001/proxy/metrics")" || return 1
+	grep -E '^kube_deployment_status_replicas_available\{.*deployment="site-controller".*\} 1$' <<<"$metrics" &&
+		grep -E '^kube_pod_container_status_restarts_total\{.*container="site-controller".*\}' <<<"$metrics"
+}
+for attempt in {1..10}; do
+	kube_state_metrics_ready && break
+	if [ "$attempt" = 10 ]; then
+		kubectl logs -n foxglove deployment/kube-state-metrics
+		log_and_exit
+	fi
+	sleep 3
+done
+
 # Wait to make sure the garbage-collector job didn't fail
 kubectl wait --for=jsonpath='{.status.active}' cronjob garbage-collector -n foxglove --timeout=90s || log_and_exit
 kubectl wait --for=condition=complete job -l app=garbage-collector -n foxglove --timeout=90s || log_and_exit
