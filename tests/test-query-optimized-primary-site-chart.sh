@@ -87,6 +87,7 @@ wait_for_pod() {
 wait_for_deployment site-controller
 wait_for_deployment inbox-listener
 wait_for_deployment query-service
+wait_for_deployment kube-state-metrics
 
 # Wait for each of the pods to complete to make sure they didn't fail
 wait_for_pod site-controller
