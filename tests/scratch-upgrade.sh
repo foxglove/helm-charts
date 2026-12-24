@@ -30,7 +30,7 @@ fi
 if [ "${SIZE:-small}" = small ]; then
 	# Default requests (8Gi for inbox-listener) don't leave the CI node room for old and new pods together
 	for c in inboxListener indexer queryService streamService siteController; do
-		args+=(--set "$c.deployment.resources.requests.cpu=100m" --set "$c.deployment.resources.requests.memory=256Mi")
+		args+=(--set "$c.deployment.resources.requests.cpu=100m" --set "$c.deployment.resources.requests.memory=128Mi")
 	done
 fi
 all_available() {
@@ -63,7 +63,13 @@ else
 fi
 
 step="upgrade"
-helm upgrade $rel ./charts/primary-site "${args[@]}"
+if [ "${SIZE:-small}" = default ]; then
+	# Control: same stall expected with the chart that is already published, without the new image
+	step="upgrade to published 0.0.116"
+	helm upgrade $rel foxglove/primary-site --version 0.0.116 "${args[@]}"
+else
+	helm upgrade $rel ./charts/primary-site "${args[@]}"
+fi
 all_available
 images
 images | grep -q 'kube-state-metrics:v2.21.0'
